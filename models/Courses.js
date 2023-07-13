@@ -2,16 +2,31 @@ import mongoose from 'mongoose';
 
 
 const CoursesSchema = new mongoose.Schema({
-    fullName: {
+    courseName: {
         type: String,
         required: true,
     },
-    email: {
+    courseStartDate: {
         type: String,
         required: true,
-        unique: true
     },
-    password: {
+    courseEndDate: {
+        type: String,
+        required: true,
+    },
+    aboutCourse: {
+        type: String,
+        required: true,
+    },
+    courseView: {
+        type: String,
+        required: true,
+    },
+    coursePrice: {
+        type: String,
+        required: true,
+    },
+    otherDetails: {
         type: String,
         required: true,
     }

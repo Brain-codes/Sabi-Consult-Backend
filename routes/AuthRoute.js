@@ -4,16 +4,11 @@ const router = express.Router();
 import {
     Login,
     register,
-    resetPassword,
-    changePassword,
-    getUserData,
-    getUserTransactions
+    resetPassword
 } from '../controllers/AuthController.js';
 
 router.route('/login').post(Login);
 router.route('/register').post(register);
-router.route('/reset').post(resetPassword).put(changePassword)
-router.route('/getuserdata').post(getUserData)
-router.route('/gettransactions').post(getUserTransactions)
+router.route('/reset').post(resetPassword)
 
 export default router;

@@ -2,31 +2,50 @@ import Courses from '../models/Courses.js';
 import StatusCodes from 'http-status-codes';
 
 
+function getCoursesArray(array) {
+    let resultArray = [];
+    for (let i = 0; i < array.length; i++) {
+        resultArray.push({
+            courseName: array[i].courseName,
+            courseStartDate: array[i].courseStartDate,
+            courseEndDate: array[i].courseEndDate,
+            aboutCourse: array[i].aboutCourse,
+            courseView: array[i].courseView,
+            coursePrice: array[i].coursePrice,
+            otherDetails: array[i].otherDetails,
+            id: array[i]._id
+        });
+    }
+    return resultArray;
+}
+
+
+
 // Function to create course
 const createCourse = async (req, res) => {
     const course = await Courses.create(req.body)
-    return res.status(StatusCodes.CREATED).json({ success: true, message: 'Created Sucessfully', data: course })
+    return res.status(StatusCodes.CREATED).json({ success: true, message: 'Created Sucessfully', data: getCoursesArray([course])[0] })
 };
 
 //Function to get all Courses
 const getAllCourses = async (req, res) => {
     const courses = await Courses.find();
-    res.status(StatusCodes.OK).json({ success: true, data: courses });
+    res.status(StatusCodes.OK).json({ success: true, data: getCoursesArray(courses) });
 };
 
 
 const updateCourse = async (req, res) => {
-    const { courseId, updatedCourse } = req.body
 
-    const course = await Courses.findOneAndUpdate(
-        { _id: courseId, updatedCourse },
-        { new: true })
+    const updatedCourse = req.body
+    const course = await Courses.findByIdAndUpdate({ _id: req.params.id }, { $set: updatedCourse }, {
+        new: true,
+    })
 
-    return res.status(StatusCodes.OK).json({ success: true, data: course });
+    return res.status(StatusCodes.OK).json({ success: true, data: getCoursesArray([course])[0] });
 };
 
 const deleteCourse = async (req, res) => {
-    const course = await Course.findOneAndDelete({ _id: req.body.id })
+    const course = await Courses.findOneAndDelete({ _id: req.params.id })
     if (!course) {
         return res.status(200).json({ success: false, message: "Course Does Not Exist" })
     }
