@@ -4,6 +4,7 @@ import createTokenUser from '../utils/createTokenUser.js';
 import { StatusCodes } from 'http-status-codes'
 // Import the Nodemailer library
 import nodemailer from 'nodemailer';
+import { createJWT } from '../utils/jwt.js';
 
 
 // Create a transporter using your email service's SMTP settings
@@ -53,7 +54,8 @@ const register = async (req, res) => {
     }
     const user = await Auth.create(req.body)
     const tokenUser = createTokenUser(user)
-    return res.status(StatusCodes.CREATED).json({ success: true, message: 'Register Sucessfully', data: tokenUser })
+    const token = createJWT({ payload: tokenUser })
+    return res.status(StatusCodes.CREATED).json({ success: true, message: 'Register Sucessfully', data: { ...tokenUser, token } })
 }
 
 
@@ -75,7 +77,8 @@ const Login = async (req, res) => {
         return res.status(StatusCodes.OK).json({ success: false, message: "Invalid password" })
     }
     const tokenUser = createTokenUser(user)
-    return res.status(StatusCodes.OK).json({ success: true, message: "Login Succesfull", data: tokenUser })
+    const token = createJWT({ payload: tokenUser })
+    return res.status(StatusCodes.OK).json({ success: true, message: "Login Succesfull", data: { ...tokenUser, token } })
 }
 
 

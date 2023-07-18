@@ -32,6 +32,11 @@ const getAllCourses = async (req, res) => {
     const courses = await Courses.find();
     res.status(StatusCodes.OK).json({ success: true, data: getCoursesArray(courses) });
 };
+//Function to get one Courses
+const getSingleCourse = async (req, res) => {
+    const course = await Courses.findOne({ _id: req.params.id });
+    res.status(StatusCodes.OK).json({ success: true, data: getCoursesArray([course])[0] });
+};
 
 
 const updateCourse = async (req, res) => {
@@ -57,6 +62,7 @@ const deleteCourse = async (req, res) => {
 export {
     createCourse,
     getAllCourses,
+    getSingleCourse,
     deleteCourse,
     updateCourse
 };
