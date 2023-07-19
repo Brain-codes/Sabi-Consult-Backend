@@ -9,6 +9,7 @@ import connectDB from './db/connect.js';
 // // product router
 import AuthRouter from './routes/AuthRoute.js';
 import coursesRouter from './routes/CoursesRoute.js';
+import webstateRouter from './routes/WebStateRoute.js';
 
 
 import errorHandlerMiddleware from './middleware/error-handler.js'
@@ -19,6 +20,7 @@ app.use(cors())
 
 app.use('/api/v1/auth', AuthRouter);
 app.use('/api/v1/courses', coursesRouter);
+app.use('/api/v1/webstate', webstateRouter);
 
 
 app.get('/', (req, res) => {
