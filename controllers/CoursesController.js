@@ -1,5 +1,6 @@
 import Courses from '../models/Courses.js';
 import StatusCodes from 'http-status-codes';
+import { sendEmail } from '../utils/sendMail.js';
 
 
 function getCoursesArray(array) {
@@ -20,6 +21,12 @@ function getCoursesArray(array) {
 }
 
 
+
+// Function to create course
+const applyCourse = async (req, res) => {
+    await sendEmail(req.body, 'New Course Application')
+    return res.status(StatusCodes.OK).json({ success: true, message: 'Application Submitted!' })
+};
 
 // Function to create course
 const createCourse = async (req, res) => {
@@ -64,5 +71,6 @@ export {
     getAllCourses,
     getSingleCourse,
     deleteCourse,
-    updateCourse
+    updateCourse,
+    applyCourse
 };
