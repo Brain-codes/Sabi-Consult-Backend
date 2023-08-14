@@ -10,8 +10,6 @@ import connectDB from './db/connect.js';
 import AuthRouter from './routes/AuthRoute.js';
 import coursesRouter from './routes/CoursesRoute.js';
 import webstateRouter from './routes/WebStateRoute.js';
-
-
 import errorHandlerMiddleware from './middleware/error-handler.js'
 
 app.use(express.json());
