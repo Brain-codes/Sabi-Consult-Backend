@@ -1,4 +1,6 @@
 import { noreplyTransport } from "./config.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 const html = (name, email, number, courseData) => {
   return `<!DOCTYPE html>
@@ -310,7 +312,7 @@ export const sendEmail = async (req, subject) => {
   const { fullName, email, number, courseData } = req;
   let mailOptions = {
     from: "Sabi Consult no-reply@sabiconsult.com",
-    to: "Info@sabiconsulting.org",
+    to: process.env.EMAIL_RECEIVER,
     subject: subject,
     html: html(fullName, email, number, courseData),
   };
@@ -326,8 +328,8 @@ export const contactEmail = async (req, subject) => {
   const { fullName, email, message } = req;
   let mailOptions = {
     from: "Contact Submission no-reply@sabiconsult.com",
-    to: "sewogoodness111@gmail.com",
-    // to: "Info@sabiconsulting.org",
+    // to: "sewogoodness111@gmail.com",
+    to: process.env.EMAIL_RECEIVER,
     subject: subject,
     html: contactHtml(fullName, email, message),
   };
@@ -335,7 +337,7 @@ export const contactEmail = async (req, subject) => {
   try {
     await noreplyTransport.sendMail(mailOptions);
   } catch (err) {
-    console.log(err)
-    return err
+    console.log(err);
+    return err;
   }
 };

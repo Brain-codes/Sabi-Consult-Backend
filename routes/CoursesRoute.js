@@ -14,7 +14,7 @@ import { authenticateUser } from '../middleware/authentication.js';
 
 router.route('/').post(authenticateUser, createCourse).get(getAllCourses)
 router.route('/apply').post(applyCourse)
-router.route('/contact').get(contactForm)
+router.route('/contact').post(contactForm)
 router.route('/:id').get(getSingleCourse).delete(authenticateUser, deleteCourse).put(authenticateUser, updateCourse)
 
 export default router;
