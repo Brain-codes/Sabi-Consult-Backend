@@ -22,7 +22,7 @@ app.use('/api/v1/webstate', webstateRouter);
 
 
 app.get('/', (req, res) => {
-    res.send('sabi consult app backend')
+    res.send('sabi_consult app backend')
 })
 
 
